@@ -1,40 +1,24 @@
-# homebrew-chepherd
+# Homebrew tap for Agenity
 
-Homebrew tap for [chepherd](https://chepherd.org) — a TUI supervisor for parallel AI coding agents.
-
-## Install
+[Agenity](https://github.com/agenity-org/agenity) is a runtime and dashboard for teams of AI coding agents. It was called chepherd until June 2026.
 
 ```bash
-brew tap chepherd/chepherd
-brew install chepherd
+brew tap agenity-org/agenity
+brew install agenity
+agenity version
 ```
 
-## Verify
+`brew upgrade agenity` brings a newer version.
+
+**You installed `chepherd` from here before?** That was version 0.2.0, which gets no repairs any more. Move the tap to its new address:
 
 ```bash
-chepherd version
-chepherd doctor
+brew uninstall chepherd
+brew untap chepherd/chepherd
+brew tap agenity-org/agenity
+brew install agenity
 ```
 
-## Upgrade
+The command `chepherd` still works.
 
-```bash
-brew update
-brew upgrade chepherd
-```
-
-## Available formulae
-
-| Formula | Version | Description |
-|---|---|---|
-| chepherd | 0.2.0-beta | TUI supervisor for parallel AI coding agents |
-
-## See also
-
-- Main repo: [github.com/chepherd/chepherd](https://github.com/chepherd/chepherd)
-- Website: [chepherd.org](https://chepherd.org)
-- License: MIT
-
-## Formula update policy
-
-For now, formula updates are committed manually after each chepherd release. Future automation: a goreleaser brew step that auto-bumps this formula — currently disabled pending cross-repo PAT (chepherd/chepherd#19).
+License: MIT. The formula is changed by hand after each release of Agenity; the check in this repository installs it on macOS and Linux.
