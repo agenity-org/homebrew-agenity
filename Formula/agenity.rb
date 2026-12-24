@@ -39,5 +39,15 @@ class Agenity < Formula
     says = shell_output("#{bin}/agenity version")
     assert_match version.to_s, says
     assert_match "in this program", says[/dashboard:.*/]
+
+    # The daemon starts, shows its dashboard, and ends at Ctrl-C with code 0.
+    web = free_port
+    pid = spawn({ "HOME" => testpath.to_s }, bin/"agenity", "run", "--no-shepherd",
+                "--listen", "127.0.0.1:#{web}", "--mcp-listen", "127.0.0.1:#{free_port}")
+    page = shell_output("curl --silent --fail --retry 20 --retry-delay 1 --retry-connrefused http://127.0.0.1:#{web}/app/")
+    assert_match "<html", page
+    Process.kill("INT", pid)
+    _, ended = Process.wait2(pid)
+    assert_equal 0, ended.exitstatus
   end
 end
