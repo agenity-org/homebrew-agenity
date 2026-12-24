@@ -1,0 +1,25 @@
+name: formula
+on:
+  pull_request:
+  push: {branches: [main]}
+permissions: {contents: read}
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix: {os: [macos-latest, ubuntu-latest]}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env: {HOMEBREW_NO_AUTO_UPDATE: "1", HOMEBREW_NO_INSTALL_CLEANUP: "1"}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install from this commit, under the name that people use
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"; fi
+          git checkout -q -B tap
+          brew tap agenity-org/agenity "$PWD"
+          brew install agenity-org/agenity/agenity
+          brew test agenity
+          brew audit --strict agenity-org/agenity/agenity
+          agenity version
+          chepherd version
