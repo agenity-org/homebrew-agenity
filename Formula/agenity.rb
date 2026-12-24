@@ -4,7 +4,6 @@
 class Agenity < Formula
   desc "Runtime and dashboard for teams of AI coding agents"
   homepage "https://github.com/agenity-org/agenity"
-  version "0.9.7"
   license "MIT"
 
   on_macos do
