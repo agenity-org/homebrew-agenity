@@ -10,23 +10,23 @@ class Agenity < Formula
     depends_on macos: :ventura # Go 1.27 needs it
 
     on_arm do
-      url "https://github.com/agenity-org/agenity/releases/download/v0.19.0/chepherd_0.19.0_darwin_arm64.tar.gz"
-      sha256 "05488a6d080f0c7ce99963e24df5c4e1503b087bfecb55de2e81fdb72456590d"
+      url "https://github.com/agenity-org/agenity/releases/download/v0.20.0/chepherd_0.20.0_darwin_arm64.tar.gz"
+      sha256 "179c3bf483931c64b23a226d656c59e269e5e3d738ec46522aeb157ffd0b51e9"
     end
     on_intel do
-      url "https://github.com/agenity-org/agenity/releases/download/v0.19.0/chepherd_0.19.0_darwin_amd64.tar.gz"
-      sha256 "4cb9cda9c45859d918bcc8b4a7738966ae9e483155160d3827bf5298819c0096"
+      url "https://github.com/agenity-org/agenity/releases/download/v0.20.0/chepherd_0.20.0_darwin_amd64.tar.gz"
+      sha256 "d46f7eacad590db2f49b669b90d1a3d9caca382d6d78ab1e2a2539cd381ca069"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/agenity-org/agenity/releases/download/v0.19.0/chepherd_0.19.0_linux_arm64.tar.gz"
-      sha256 "b1f6e21804ffb6da55c23bdf73b8b7ea45002b98c1149c320e4636cbd008b93a"
+      url "https://github.com/agenity-org/agenity/releases/download/v0.20.0/chepherd_0.20.0_linux_arm64.tar.gz"
+      sha256 "feb86fc3ffec2ff243ad052cd6b836ab49f07fe9f217105a071f9d165c03e03c"
     end
     on_intel do
-      url "https://github.com/agenity-org/agenity/releases/download/v0.19.0/chepherd_0.19.0_linux_amd64.tar.gz"
-      sha256 "49bc8371d9f9849a468e477d5ab4c3472cb8ff123c7dd061835631f4f0a44ac4"
+      url "https://github.com/agenity-org/agenity/releases/download/v0.20.0/chepherd_0.20.0_linux_amd64.tar.gz"
+      sha256 "cce6421e86e3a6e659de3518fdcc475005043e2ecfa11c30e22d0802f5dcf580"
     end
   end
 
